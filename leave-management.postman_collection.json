@@ -1,0 +1,133 @@
+{
+  "info": {
+    "name": "Symplora Leave Management System",
+    "_postman_id": "d7f54d52-58b6-4c89-b7a4-66a7a8c021dd",
+    "description": "Test APIs for Leave Management System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Add Employee",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"name\": \"John Doe\",\n    \"email\": \"john@example.com\",\n    \"department\": \"Engineering\",\n    \"joiningDate\": \"2025-08-01\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/employees",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "employees"]
+        }
+      }
+    },
+    {
+      "name": "Get Employee Balance",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8080/api/employees/1/balance",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "employees", "1", "balance"]
+        }
+      }
+    },
+    {
+      "name": "Apply Leave",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"employeeId\": 1,\n    \"startDate\": \"2025-08-10\",\n    \"endDate\": \"2025-08-12\",\n    \"reason\": \"Family event\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/leaves",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "leaves"]
+        }
+      }
+    },
+    {
+      "name": "Approve Leave",
+      "request": {
+        "method": "PUT",
+        "url": {
+          "raw": "http://localhost:8080/api/leaves/1/approve?hrId=2",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "leaves", "1", "approve"],
+          "query": [
+            {
+              "key": "hrId",
+              "value": "2"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Reject Leave",
+      "request": {
+        "method": "PUT",
+        "url": {
+          "raw": "http://localhost:8080/api/leaves/1/reject?hrId=2",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "leaves", "1", "reject"],
+          "query": [
+            {
+              "key": "hrId",
+              "value": "2"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get All Leaves",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8080/api/leaves",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "leaves"]
+        }
+      }
+    },
+    {
+      "name": "Get Leaves by Employee",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8080/api/leaves/employee/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "leaves", "employee", "1"]
+        }
+      }
+    }
+  ]
+}
